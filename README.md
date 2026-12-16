@@ -157,3 +157,8 @@ Formulário de login com os seguintes dados **username: user** e **password: adm
 - **Parâmetros identificados:** `username, password, Login`
 - **Indicador de falha / sucesso:** `String "Login failed"`
 
+<a id="secao-4-2"></a>
+### 4.2 Criação de Wordlists
+
+Para criação de wordlist, utilizou-se mesmo metodo da seção 3. 
+[Ir para a seção 3.1](#secao-3-1)

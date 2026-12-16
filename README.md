@@ -86,6 +86,7 @@ nmap -sV -p 21,22,80,445,139 192.168.56.102
 Neste modulo realizou-se a criação de arquivos de usuários e senhas comuns para 
 tentativa de acesso ao serviço aberto FTP do Metasploitable 2.
 
+
 ### 3.1 Criação dos arquivos de usuários e senhas comuns
 
 Para criação desses arquivos utilizou-se o comando `echo` no terminal do Kali Linux.
@@ -133,3 +134,17 @@ Encontrado uma combinação de sucesso:
 ![teste 1 sucesso](./src/images/teste1-comb-success.png)
 **Validação do sucesso das credenciais encontradas:**
 ![teste 1 sucesso](./src/images/teste1-validacao-credenciais.png)
+
+## 🌐 4. Ataques de Força Bruta em Formulários de Login Web
+
+### 4.1 Alvo e Análise da Requisição Web
+A aplicação web que foi utilizada no Metasploitable 2 foi a DVWA.
+Os parâmetros foram inspecionados através do modo de desenvolvedor no navegador Firefox do Kali Linux.
+
+Formulário de login com os seguintes dados **username: user** e **password: admin1**.
+
+- **URL do formulário:** `http://192.168.56.102/dvwa/login.php`
+- **Método HTTP:** `[POST / GET]`
+- **Parâmetros identificados:** `username, password, Login`
+- **Indicador de falha / sucesso:** `String "Login failed"`
+

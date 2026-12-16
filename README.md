@@ -162,3 +162,55 @@ Formulário de login com os seguintes dados **username: user** e **password: adm
 
 Para criação de wordlist, utilizou-se mesmo metodo da seção 3. 
 [Ir para a seção 3.1](#secao-3-1)
+
+<a id="secao-4-3"></a>
+### 4.3 Utilizando o Medusa para Simular Combinações de Acesso
+
+Com os arquivos de usuários de senhas ja criados pode-se iniciar o ataque de força bruta com Medusa, com o comando abaixo:
+
+Modelo de comando: `medusa -h <IP_ALVO> -U <arqUsuarios> -P <arqSenhas> -M http -m PAGE:/<caminho> -m FORM:<parametros> -m DENY-SIGNAL:"<mensagem_de_erro>" -t 6`
+
+```bash
+# Comando executado com Medusa (módulo http / web-form)
+medusa -h 192.168.56.102 -U users.txt -P pass.txt -M http -m PAGE:'/dvwa/login.php' -m FORM:'username=^USER^&password=^PASS^&Login=Login' -m 'FAIL=Login failed' -t 6
+```
+
+**Explicação dos parâmetros utilizados:**
+- `medusa`: ferramenta de linha de comando para testes de força bruta/dicionário em serviços de rede.
+- `-h 192.168.56.102`: define o IP do alvo (neste caso, a VM Metasploitable 2).
+- `-U users.txt`: arquivo contendo a lista de usuários que serão testados.
+- `-P pass.txt`: arquivo contendo a lista de senhas que serão testadas.
+- `-M http`: seleciona o módulo HTTP *(no Medusa, esse módulo é voltado para autenticação HTTP padrão — Basic/Digest/NTLM — e não para formulários HTML)*.
+- `-m PAGE:'/dvwa/login.php'`: opção de módulo informando o caminho da página de login do DVWA.
+- `-m FORM:'username=^USER^&password=^PASS^&Login=Login'`: opção de módulo definindo os campos enviados no formulário (onde `^USER^` e `^PASS^` representariam o usuário e a senha testados).
+- `-m 'FAIL=Login failed'`: opção de módulo informando o texto exibido na página quando o login falha.
+- `-t 6`: define **6 threads** (6 tentativas simultâneas em paralelo).
+
+> 📸 **Evidências:** 
+Conforme dito em aula, a primeira combinação fornecida no terminal, seria as credenciais corretas, sendo assim foi necessario rodar o teste X vezes até encontrar as credenciais corretas. 
+
+**Teste 01: Failed** 
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-01-failed.png)
+
+**Teste 02: Failed**
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-02-failed.png)
+
+**Teste 03: Failed**
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-03-failed.png)
+
+**Teste 04: Failed**
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-04-failed.png)
+
+**Teste 05: Failed**
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-05-failed.png)
+
+**Teste 06: Failed**
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-06-failed.png)
+
+Conclusão dos testes: *Em nenhuma das execuções a combinação de credenciais correta apareceu em primeiro lugar e sempre em uma posição maior do que 1.*
+
+**Acesso com as credenciais corretas**
+![Acesso](./src/images/secao-4-testes/acesso-dvwa.png)
+
+
+---

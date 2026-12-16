@@ -81,3 +81,55 @@ nmap -sV -p 21,22,80,445,139 192.168.56.102
 ![Serviços identificados](./src/images/scan-servicos-abertos.png)
 
 ---
+
+## 📄 3. Criando Arquivos de Usuários e Senhas Comuns e Ataque de força Bruta com Medusa
+Neste modulo realizou-se a criação de arquivos de usuários e senhas comuns para 
+tentativa de acesso ao serviço aberto FTP do Metasploitable 2.
+
+### 3.1 Criação dos arquivos de usuários e senhas comuns
+
+Para criação desses arquivos utilizou-se o comando `echo` no terminal do Kali Linux.
+Conforme demonstrado abaixo:
+
+```bash
+# Criação do arquivo de nomes de usuários
+echo -e 'user\nmsfadmin\nadmin\nroot' > users.txt
+
+# Criação do arquivo de senhas comuns
+echo -e '123456\npassword\nqwerty\nmsfadmin' > pass.txt
+```
+
+**Explicação sucinta dos comandos:**
+- `echo`: comando usado para imprimir/gerar um texto.
+- `-e`: ativa a interpretação de caracteres especiais (como quebras de linha). 
+- `'user\nmsfadmin\nadmin\nroot'` e `'123456\npassword\nqwerty\nmsfadmin'`: o texto gerado; cada \n representa uma quebra de linha (Enter).
+- `>`: redireciona a saída para um arquivo em vez de mostrar no terminal (atenção: se users.txt já existir, ele apaga o conteúdo antigo e substitui pelo novo).  
+- `users.txt` e `pass.txt`: nome do arquivo de destino onde a lista será salva.
+
+> **Arquivo de usuários:** `[/home/kali/users.txt]` (`[4]` entradas)
+
+> **Arquivo de senhas:** `[/home/kali/pass.txt]` (`[4]` entradas)
+
+### 3.2 Ataque de força bruta ao FTP do Metasploitable 2
+Com os arquivos de usuários de senhas ja criados pode-se iniciar o ataque de força bruta com Medusa, com o comando abaixo:
+
+```bash
+# Comando para testar credenciais com Medusa
+medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6
+```
+**Explicação sucinta dos comandos:**
+- `medusa`: ferramenta usada para testar credenciais (força bruta/dicionário) em serviços de rede.
+- `-h 192.168.56.102`: define o host (IP do alvo, no caso o Metasploitable 2).  
+- `-U users.txt`: aponta para o arquivo com a lista de usuários que serão testados.
+- `-P pass.txt`: aponta para o arquivo com a lista de senhas que serão testadas.
+- `-M ftp`: escolhe o módulo (protocolo/serviço) alvo — aqui, o servidor FTP.
+- `-t 6`: define 6 threads (6 conexões simultâneas) para testar as combinações mais rápido.
+
+> 📸 **Evidências:** 
+
+**Teste de credenciais com Medusa:**
+![teste 1 medusa](./src/images/teste1-medusa-ftp.png)
+Encontrado uma combinação de sucesso: 
+![teste 1 sucesso](./src/images/teste1-comb-success.png)
+**Validação do sucesso das credenciais encontradas:**
+![teste 1 sucesso](./src/images/teste1-validacao-credenciais.png)

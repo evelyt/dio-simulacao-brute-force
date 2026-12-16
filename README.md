@@ -187,7 +187,7 @@ medusa -h 192.168.56.102 -U users.txt -P pass.txt -M http -m PAGE:'/dvwa/login.p
 - `-t 6`: define **6 threads** (6 tentativas simultâneas em paralelo).
 
 > 📸 **Evidências:** 
-Conforme dito em aula, a primeira combinação fornecida no terminal, seria as credenciais corretas, sendo assim foi necessario rodar o teste X vezes até encontrar as credenciais corretas. 
+Conforme dito em aula, a primeira combinação fornecida no terminal, seria as credenciais corretas, sendo assim foi necessario rodar o comando do Medusa 7 vezes e mesmo assim a mesma não se encontrou na primeira posição. 
 
 **Teste 01: Failed** 
 ![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-01-failed.png)
@@ -207,10 +207,12 @@ Conforme dito em aula, a primeira combinação fornecida no terminal, seria as c
 **Teste 06: Failed**
 ![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-06-failed.png)
 
-Conclusão dos testes: *Em nenhuma das execuções a combinação de credenciais correta apareceu em primeiro lugar e sempre em uma posição maior do que 1.*
+**Teste 07: Failed**
+![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-07-failed.png)
 
-**Acesso com as credenciais corretas**
+> ✅**Conclusão dos testes:** *Em nenhuma das execuções a combinação de credenciais correta apareceu em primeiro lugar e sempre em uma posição maior do que 1, as vezes nem aparece nos resultados das combinações, Conforme Teste 07.*
+
+**Acesso com as credenciais corretas:**
 ![Acesso](./src/images/secao-4-testes/acesso-dvwa.png)
-
 
 ---

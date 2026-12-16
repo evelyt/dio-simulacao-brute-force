@@ -22,12 +22,14 @@
 Documentar a preparação do ambiente, a criação de arqwuivos de usuarios e senhas, a criação de wordlist, a execução controlada de ataques de **Força Bruta** em formulários de login web, **Password Spraying** com Medusa e validação de acesso via `smbclient`, finalizando com recomendações de mitigação.
 
 ---
-
+<a id="secao-2"></a>
 ## 🖥️ 2. Ambiente com Kali Linux e Metasploitable 2
 
+<a id="secao-2-1"></a>
 ### 2.1 Instalação 
  
 #### Para Download
+
 1. Kali Linux. [Visite o site](https://www.kali.org/)
 2. Metasploitable 2. [Visite o site](https://sourceforge.net/projects/metasploitable/)
 #### Acesso Padrão 
@@ -36,7 +38,7 @@ Documentar a preparação do ambiente, a criação de arqwuivos de usuarios e se
 | Kali Linux | kali | kali|
 | Metasploitable 2 | msfadmin | msfadmin|
 
-
+<a id="secao-2-2"></a>
 ### 2.2 Topologia e Configuração de Rede
 
 Após instalação do Kali Linux e do Metasploitable 2, configurou-se a rede de ambos em: 
@@ -51,7 +53,9 @@ Após instalação do Kali Linux e do Metasploitable 2, configurou-se a rede de 
 
 ![ip a desmostração](src/images/ip-meta2.png)
 
+<a id="secao-2-3"></a>
 ### 2.3 Alcançando a Máquina Vulnerável no Metasploitable 2
+
 Teste de conectividade e varredura inicial de portas e serviços ativos no alvo:
 
 ```bash
@@ -81,12 +85,13 @@ nmap -sV -p 21,22,80,445,139 192.168.56.102
 ![Serviços identificados](./src/images/scan-servicos-abertos.png)
 
 ---
-
+<a id="secao-3"></a>
 ## 📄 3. Criando Arquivos de Usuários e Senhas Comuns e Ataque de força Bruta com Medusa
+
 Neste modulo realizou-se a criação de arquivos de usuários e senhas comuns para 
 tentativa de acesso ao serviço aberto FTP do Metasploitable 2.
 
-
+<a id="secao-3-1"></a>
 ### 3.1 Criação dos arquivos de usuários e senhas comuns
 
 Para criação desses arquivos utilizou-se o comando `echo` no terminal do Kali Linux.
@@ -111,7 +116,9 @@ echo -e '123456\npassword\nqwerty\nmsfadmin' > pass.txt
 
 > **Arquivo de senhas:** `[/home/kali/pass.txt]` (`[4]` entradas)
 
+<a id="secao-3-2"></a>
 ### 3.2 Ataque de força bruta ao FTP do Metasploitable 2
+
 Com os arquivos de usuários de senhas ja criados pode-se iniciar o ataque de força bruta com Medusa, com o comando abaixo:
 
 ```bash
@@ -135,8 +142,10 @@ Encontrado uma combinação de sucesso:
 **Validação do sucesso das credenciais encontradas:**
 ![teste 1 sucesso](./src/images/teste1-validacao-credenciais.png)
 
+<a id="secao-4"></a>
 ## 🌐 4. Ataques de Força Bruta em Formulários de Login Web
 
+<a id="secao-4-1"></a>
 ### 4.1 Alvo e Análise da Requisição Web
 A aplicação web que foi utilizada no Metasploitable 2 foi a DVWA.
 Os parâmetros foram inspecionados através do modo de desenvolvedor no navegador Firefox do Kali Linux.

@@ -11,9 +11,9 @@
 | **Autor(a)** | `Evely Tereza` |
 | **Data** | `15/12/2026` |
 | **Ambiente / Plataforma** | `VirtualBox` |
-| **Máquina Atacante** | Kali Linux (`[IP do Kali]`) |
-| **Máquina Alvo** | Metasploitable 2 (`[IP do Metasploitable 2]`) |
-| **Ferramentas Utilizadas** | `Medusa`, `Nmap`, `Smbclient`, `[Outras: Crunch / Enum4linux / Browser / etc.]` |
+| **Máquina Atacante** | Kali Linux |
+| **Máquina Alvo** | Metasploitable 2 |
+| **Ferramentas Utilizadas** | `Medusa`, `Nmap` |
 
 ---
 
@@ -42,11 +42,42 @@ Documentar a preparação do ambiente, a criação de arqwuivos de usuarios e se
 Após instalação do Kali Linux e do Metasploitable 2, configurou-se a rede de ambos em: 
 ` Adaptador 1` `Rede > Ligado a: Placa de rede excluiva de hospedeiro (host-only)`
 
-- **Modo de Rede:** `Rede Interna / Host-Only / NAT Network`
-- **Sub-rede:** `[Ex.: 192.168.56.0/24]`
+- **Modo de Rede:** `Rede Interna / Host-Only`
+- **Sub-rede:** `[192.168.56.0/24]`
 - **Kali Linux (Atacante):** `[192.168.56.101]`
 - **Metasploitable 2 (Alvo):** `[192.168.56.102]`
 
 > Para descobrir o ip utilizar o no terminal o comando: **ip a**
 
 ![ip a desmostração](src/images/ip-meta2.png)
+
+### 2.3 Alcançando a Máquina Vulnerável no Metasploitable 2
+Teste de conectividade e varredura inicial de portas e serviços ativos no alvo:
+
+```bash
+# Verificação de conectividade (ICMP)
+ping -c 4 192.168.56.102
+
+# Descoberta de portas e serviços (HTTP, SMB, SSH, FTP, etc.) 
+nmap -sV -p 21,22,80,445,139 192.168.56.102
+```
+
+**Principais serviços identificados:**
+| Porta / Protocolo | Serviço | Versão / Observação |
+| :--- | :--- | :--- |
+| `21/tcp` | FTP | `vsftpd 2.3.4` |
+| `22/tcp` | SSH | `OpenSSH 4.7` |
+| `80/tcp` | HTTP | `Apache httpd 2.2.8 ` |
+| `139/tcp` e `445/tcp` | SMB (Samba) | `Samba smbd 3.X - 4.X` |
+
+> 📸 **Evidências:** 
+
+**Verificação de conectividade (ICMP)**
+
+![Verificação conectividade](./src/images/v-conectividade.png)
+
+**Scan utilizando nmap**
+
+![Serviços identificados](./src/images/scan-servicos-abertos.png)
+
+---

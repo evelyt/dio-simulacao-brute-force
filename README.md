@@ -13,7 +13,7 @@
 | **Ambiente / Plataforma** | `VirtualBox` |
 | **Máquina Atacante** | Kali Linux |
 | **Máquina Alvo** | Metasploitable 2 |
-| **Ferramentas Utilizadas** | `Medusa`, `Nmap` |
+| **Ferramentas Utilizadas** | `Medusa`, `Nmap`, `enum4linux` |
 
 ---
 <a id="secao-1"></a>
@@ -147,6 +147,7 @@ Encontrado uma combinação de sucesso:
 
 <a id="secao-4-1"></a>
 ### 4.1 Alvo e Análise da Requisição Web
+
 A aplicação web que foi utilizada no Metasploitable 2 foi a DVWA.
 Os parâmetros foram inspecionados através do modo de desenvolvedor no navegador Firefox do Kali Linux.
 
@@ -218,3 +219,86 @@ Acesso com as credenciais corretas:
 ![Acesso](./src/images/secao-4-testes/acesso-dvwa.png)
 
 ---
+
+<a id="secao-5"></a>
+## 🔗 5. Ataque em Cadeia: Enumeração SMB e Password Spraying
+
+**Conceitos:**
+
+- `SMB (Server Message Block)`: é um protocolo de rede usado principalmente para compatilhamento de arquivos, pastas, impressoras e recursos entre computadores em uma rede local.
+É padrão do Windowns p.ex: `\\192.168.1.10\pasta`, mas pode ser usado no Linux e macOS por meio de implementações como o **Samba**
+- `Password Spraying`: É uma técnica de ataque de autenticação em que se testam uma ou poucas senhas muito comuns contra uma grande quantidade de contas de usuário ao mesmo tempo.
+
+<a id="secao-5-1"></a>
+### 5.1 Simulando um Cenário Corporativo Mal Configurado
+
+Fragilidades simuladas no cenário corporativo, neste modulo:
+- Senhas padronizadas ou fracas compartilhadas entre colaboradores
+- Serviço SMB exposto permitindo enumeração de usuários e listagem de compartilhamentos
+
+<a id="secao-5-2"></a>
+### 5.2 Enumeração SMB e Criando uma Lista de Usuários
+
+Para realizar a eunumaração SMB utilizou-se a ferramenta `enum4linux`, no qual irá interagir com o serviço SMB.
+
+```bash
+# Enumeração de usuários e compartilhamentos SMB
+enum4linux -a 192.168.56.102 | tee enum4_output.txt
+```
+
+- `enum4linux`: ferramenta usada para a enumeração 
+- `-a`: ativa todas todas as técnicas possiveis de enumeração
+- `192.168.56.102`: endereço IP do host alvo que será consultado.
+- `|` (*pipe*): operador do terminal que redireciona a saída gerada pelo `enum4linux` diretamente como entrada para o próximo comando (`tee`).
+- `tee`: comando que divide o fluxo de saída — ele mostra o resultado na tela do terminal e, ao mesmo tempo, salva uma cópia em arquivo (diferente do `>`, que salva no arquivo sem exibir nada na tela).
+- `enum4_output.txt`: nome do arquivo de texto criado (ou sobrescrito) para armazenar o resultado completo da execução.
+
+**Usuários identificados e salvos em `[enum4_output.txt]`:**
+```bash
+# Comando para abrir e visualizar o arquivo no terminal
+less enum4_output.txt
+```
+**Lista dos usuários encontrados:**
+```text
+user:[games] rid:[0x3f2]
+user:[nobody] rid:[0x1f5]
+user:[bind] rid:[0x4ba]
+user:[proxy] rid:[0x402]
+user:[syslog] rid:[0x4b4]
+user:[user] rid:[0xbba]
+user:[www-data] rid:[0x42a]
+user:[root] rid:[0x3e8]
+user:[news] rid:[0x3fa]
+user:[postgres] rid:[0x4c0]
+user:[bin] rid:[0x3ec]
+user:[mail] rid:[0x3f8]
+user:[distccd] rid:[0x4c6]
+user:[proftpd] rid:[0x4ca]
+user:[dhcp] rid:[0x4b2]
+user:[daemon] rid:[0x3ea]
+user:[sshd] rid:[0x4b8]
+user:[man] rid:[0x3f4]
+user:[lp] rid:[0x3f6]
+user:[mysql] rid:[0x4c2]
+user:[gnats] rid:[0x43a]
+user:[libuuid] rid:[0x4b0]
+user:[backup] rid:[0x42c]
+user:[msfadmin] rid:[0xbb8]
+user:[telnetd] rid:[0x4c8]
+user:[sys] rid:[0x3ee]
+user:[klog] rid:[0x4b6]
+user:[postfix] rid:[0x4bc]
+user:[service] rid:[0xbbc]
+user:[list] rid:[0x434]
+user:[irc] rid:[0x436]
+user:[ftp] rid:[0x4be]
+user:[tomcat55] rid:[0x4c4]
+user:[sync] rid:[0x3f0]
+user:[uucp] rid:[0x3fc]
+```
+> 📸 **Evidências:**
+
+**Teste enum4linux**
+
+>🔗 [Acessar o video](./src/videos/enum4linux-pratica.mp4)
+

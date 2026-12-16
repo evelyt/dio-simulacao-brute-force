@@ -300,5 +300,6 @@ user:[uucp] rid:[0x3fc]
 
 **Teste enum4linux**
 
->🔗 [Acessar o video](./src/videos/enum4linux-pratica.mp4)
+![Comando enum4linux](./src/images/teste03-enum4linux.png)
+
 

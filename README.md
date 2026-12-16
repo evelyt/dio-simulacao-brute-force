@@ -16,7 +16,7 @@
 | **Ferramentas Utilizadas** | `Medusa`, `Nmap` |
 
 ---
-
+<a id="secao-1"></a>
 ## 🎯 1. Objetivo
 
 Documentar a preparação do ambiente, a criação de arqwuivos de usuarios e senhas, a criação de wordlist, a execução controlada de ataques de **Força Bruta** em formulários de login web, **Password Spraying** com Medusa e validação de acesso via `smbclient`, finalizando com recomendações de mitigação.

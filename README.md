@@ -186,7 +186,7 @@ medusa -h 192.168.56.102 -U users.txt -P pass.txt -M http -m PAGE:'/dvwa/login.p
 - `-m 'FAIL=Login failed'`: opção de módulo informando o texto exibido na página quando o login falha.
 - `-t 6`: define **6 threads** (6 tentativas simultâneas em paralelo).
 
-> 📸 **Evidências:** 
+> 📸 **Evidências testes automatizados:** 
 Conforme dito em aula, a primeira combinação fornecida no terminal, seria as credenciais corretas, sendo assim foi necessario rodar o comando do Medusa 7 vezes e mesmo assim a mesma não se encontrou na primeira posição. 
 
 **Teste 01: Failed** 
@@ -210,9 +210,11 @@ Conforme dito em aula, a primeira combinação fornecida no terminal, seria as c
 **Teste 07: Failed**
 ![Medusa Web Brute Force](./src/images/secao-4-testes/teste2-medusa-web-07-failed.png)
 
-> ✅**Conclusão dos testes:** *Em nenhuma das execuções a combinação de credenciais correta apareceu em primeiro lugar e sempre em uma posição maior do que 1, as vezes nem aparece nos resultados das combinações, Conforme Teste 07.*
+> ✅**Conclusão dos testes automatizados:** *Em nenhuma das execuções a combinação de credenciais correta apareceu em primeiro lugar e sempre em uma posição maior do que 1, as vezes nem aparece nos resultados das combinações, Conforme Teste 07.*
 
-**Acesso com as credenciais corretas:**
+📸 **Evidência Teste Manual:**
+
+Acesso com as credenciais corretas:
 ![Acesso](./src/images/secao-4-testes/acesso-dvwa.png)
 
 ---

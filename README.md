@@ -350,3 +350,20 @@ medusa -h 192.168.56.102 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 5
 
 <a id="secao-5-5"></a>
 ### 5.5 Testando o Acesso Utilizando Smbclient
+
+Com as credenciais válidas obtidas,foi validado o acesso aos compartilhamentos SMB usando o `smbclient`.
+
+```bash
+# Listagem de compartilhamentos disponíveis com o usuário comprometido
+smbclient -L //192.168.56.102 -U msfadmin
+```
+
+> 📸 **Evidências:** 
+
+**Teste com credenciais não válidas:** ✅ **Passed**
+
+![Acesso via Smbclient](./src/images/secao-5-testes/teste-access-smb-02.png)
+
+**Teste com credenciais válidas:** ✅ **Passed**
+
+![Acesso via Smbclient](./src/images/secao-5-testes/teste-access-smb-03.png)

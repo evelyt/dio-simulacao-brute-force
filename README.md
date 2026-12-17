@@ -367,3 +367,61 @@ smbclient -L //192.168.56.102 -U msfadmin
 **Teste com credenciais válidas:** ✅ **Passed**
 
 ![Acesso via Smbclient](./src/images/secao-5-testes/teste-access-smb-03.png)
+
+---
+
+<a id="secao-6"></a>
+## 📊 6. Consolidação de Resultados
+
+| Vetor / Serviço | Técnica Aplicada | Credencial Encontrada | Impacto |
+| :--- | :--- | :--- | :--- |
+| Formulário Web (`80/tcp`) | Brute Force (`Medusa`) | `usuario: admin senha: password` | `Acesso ao painel do DVWA` |
+| Serviço SMB (`445/tcp`) | Enumeração + Password Spraying (`Medusa` + `Smbclient`) | `usuario: msfadmin; senha: msfadmin` | `Acesso a compartilhamentos internos` |
+
+---
+
+<a id="secao-7"></a>
+## 🛡️ 7. Recomendações de Mitigação e Defesas
+
+- **Política de Senhas Fortes:** Exigir comprimento mínimo adequado, evitar senhas padrão/previsíveis e impedir reutilização entre sistemas.
+- **Autenticação Multifator (MFA):** Reduz drasticamente o impacto de credenciais vazadas ou descobertas por força bruta/spraying.
+- **Bloqueio de IPS apos múltiplas tentativas de login:** Bloqueio de IPS após múltiplas tentativas de login.
+- **Proteção em Formulários Web:** Adicionar tokens anti-CSRF, CAPTCHA após falhas consecutivas e respostas genéricas de erro.
+-  **Hardening de SMB:** Desabilitar versões legadas (SMBv1), restringir enumeração anônima (`restrict anonymous`), aplicar o Princípio do Menor Privilégio nos compartilhamentos.
+- **Segmentação de rede:** Dividir a rede controlando o tráfego entre elas.
+- **Monitoramento inteligente de Logs e comportamento:** Alertar sobre múltiplas falhas de autenticação vindas de um mesmo IP em curto intervalo ou tentativas distribuídas em múltiplas contas (padrão típico de Password Spraying).
+- Auditorias regulares com ferramentas como Medusa utilizado nas práticas.
+
+---
+
+<a id="secao-8"></a>
+## 📝 8. Conclusão
+
+ 
+Observa-se que nenhum código e nem vulnerabilidade de software foi explorada nas práticas. O que de fato ocorreu foi a obtenção de informações acessíveis com a enumeração SMB, com isso o acesso ao SMB é possível baixar arquivos, subir payloads ou navegar pelo sistema. 
+
+Nas práticas foi possível explorar testes de senhas fracas, no qual muitos usuários ainda utilizam as mesmas nos dias de hoje. E fizemos o uso de ferramentas simples e silenciosas como Medusa, em que é de fácil acesso e vem prontamente configurada para uso.
+
+---
+<a id="secao-9"></a>
+## 📚 9. Referências
+
+- Documentação oficial do Medusa / `man medusa`
+- Documentação do Samba / `man smbclient`
+- OWASP Authentication Cheat Sheet
+- MITRE ATT&CK — [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) / [T1110.003: Password Spraying](https://attack.mitre.org/techniques/T1110/003/)
+
+---
+<a id="sobre-mim"></a>
+## 👩‍💻 Desenvolvedora do relátorio
+
+<img src="https://avatars.githubusercontent.com/u/86385188?v=4" width="150px" alt="foto"/>
+</br>
+<strong>Evely Tereza de Jesus Soares</strong>
+</br>
+<sup>Graduada em Engenharia da Computação (UNIFIPMOC)</sup>
+</br>
+<a href="https://github.com/evelyt"><img src="https://img.shields.io/static/v1?label&message=evelyt&color=181717&style=plastic&logo=github" alt="link de acesso ao meu GitHub" /></a>
+<a href="https://www.instagram.com/tereza.evely/"><img src="https://img.shields.io/static/v1?label&message=tereza.evely&color=whitesmoke&style=plastic&logo=instagram" alt="link de acesso ao meu Instagram" /></a>
+<a href="https://www.linkedin.com/in/evely-tereza-518a18215/"><img src="https://img.shields.io/static/v1?label&message=/in/evelytereza&color=0A66C2&style=plastic&logo=linkedin" alt="link de acesso ao meu LinkedIn" /></a>
+

@@ -415,8 +415,8 @@ Nas práticas foi possível explorar testes de senhas fracas, no qual muitos usu
 <a id="sobre-mim"></a>
 ## 👩‍💻 Desenvolvedora do relátorio
 
-<!-- <img src="https://avatars.githubusercontent.com/u/86385188?v=4" width="150px" alt="foto"/>
-</br>-->
+<img src="https://avatars.githubusercontent.com/u/86385188?v=4" width="150px" alt="foto"/>
+</br>
 <strong>Evely Tereza de Jesus Soares</strong>
 </br>
 <sup>Graduada em Engenharia da Computação (UNIFIPMOC)</sup>

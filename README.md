@@ -9,7 +9,8 @@
 | Campo | Descrição |
 | :--- | :--- |
 | **Autor(a)** | `Evely Tereza` |
-| **Data** | `15/12/2026` |
+| **Data inicial** | `15/12/2026` |
+| **Data final** | `16/12/2026` |
 | **Ambiente / Plataforma** | `VirtualBox` |
 | **Máquina Atacante** | Kali Linux |
 | **Máquina Alvo** | Metasploitable 2 |
